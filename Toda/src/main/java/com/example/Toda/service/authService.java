@@ -20,8 +20,7 @@ public class authService {
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
     private final JWTService jwtService;
-    //@Autowired
-  //  private OtpProducer otpProducer;
+
     Map<String, Object> claims = new HashMap<>();
 
     public authService(UserRepo userRepo, PasswordEncoder passwordEncoder, JWTService jwtService) {

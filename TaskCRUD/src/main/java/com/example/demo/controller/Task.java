@@ -1,17 +1,11 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.ItemDetailsResponse;
-import com.example.demo.dto.itemRequest;
-import com.example.demo.dto.ItemCreateResponse;
-import com.example.demo.entity.ItemEntity;
+import com.example.demo.dto.*;
 import com.example.demo.exception.TaskAlreadyExist;
 import com.example.demo.service.TaskService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api")
@@ -44,9 +38,14 @@ public class Task {
         String title=taskService.deleteTask(id,authorization);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success("Task deleted ",title));
     }
-
-
-
+    @PutMapping("/task")
+    ResponseEntity<ApiResponse<String>> UpdateTask(
+            @RequestParam long id,  @RequestHeader ("Authorization") String authorization, @RequestBody itemRequest itemrequest
+    )
+    {
+        String title=taskService.updateTask(id,authorization,itemrequest);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success("Task updated success",title));
+    }
 
 
 }

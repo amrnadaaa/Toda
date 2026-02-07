@@ -1,5 +1,4 @@
 package com.example.demo.service;
-
 import com.example.demo.annotation.SecuredTask;
 import com.example.demo.client.userClient;
 import com.example.demo.dto.*;
@@ -12,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 
 @Service
 public class TaskService {
@@ -72,5 +72,22 @@ public class TaskService {
         return title;
 
 
+    }
+
+    @SecuredTask
+    public String updateTask(long id, String authorization, itemRequest itemRequest) {
+        Long verifiedUserId = (Long) request.getAttribute("verifiedUserId");
+        ItemEntity itemEntity = taskRepo.findById(id)
+                .filter(task -> task.getUserId().equals(verifiedUserId))
+                .orElseThrow(() -> new TaskNotFounded("Task with ID " + id + " not found"));
+        itemEntity.setTitle(itemRequest.title());
+        itemEntity.setUserId(itemRequest.userId());
+        ItemDetailsEntity itemDetailsEntity = new ItemDetailsEntity();
+        itemDetailsEntity.setDescription(itemRequest.description());
+        itemDetailsEntity.setPriority(itemRequest.priority());
+        itemDetailsEntity.setStatus(itemRequest.status());
+        itemEntity.setItemDetails(itemDetailsEntity);
+        taskRepo.save(itemEntity);
+        return itemEntity.getTitle();
     }
 }
